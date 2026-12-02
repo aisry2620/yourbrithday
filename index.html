@@ -1,0 +1,1301 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f0e9" />
+    <meta
+      name="description"
+      content="A little birthday surprise, made just for you."
+    />
+    <title>A Little Surprise for You — if</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
+      :root {
+        --cream: #f7f0e9;
+        --paper: #fffdf9;
+        --paper2: #fbf5ef;
+        --pink: #ead8d5;
+        --rose: #b78383;
+        --rose-dark: #98696d;
+        --brown: #725e58;
+        --ink: #554640;
+        --muted: #9b8981;
+        --gold: #c9ad82;
+        --line: #eaded5;
+        --shadow: 0 22px 65px #765b4b17;
+        --serif: "Playfair Display", Georgia, serif;
+        --sans: "DM Sans", Arial, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: var(--sans);
+        background:
+          radial-gradient(ellipse at 12% 12%, #fffaf5 0, transparent 35%),
+          radial-gradient(ellipse at 88% 85%, #f0dfd9 0, transparent 32%),
+          var(--cream);
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid #c58e9366;
+        outline-offset: 3px;
+      }
+      .screen {
+        display: none;
+        min-height: 100svh;
+        padding: 30px 16px;
+        align-items: center;
+        justify-content: center;
+      }
+      .screen.active {
+        display: flex;
+        animation: screenIn 0.65s ease both;
+      }
+      @keyframes screenIn {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .panel {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        width: min(760px, 100%);
+        padding: clamp(26px, 5vw, 58px);
+        text-align: center;
+        background: linear-gradient(145deg, #fffefa, #fffaf5);
+        border: 1px solid #fff;
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+      }
+      .panel:before,
+      .panel:after {
+        content: "✿";
+        position: absolute;
+        z-index: -1;
+        color: #ead8d5;
+        opacity: 0.45;
+        font-size: 54px;
+      }
+      .panel:before {
+        top: 12px;
+        left: 18px;
+        transform: rotate(-20deg);
+      }
+      .panel:after {
+        right: 18px;
+        bottom: 8px;
+        transform: rotate(18deg);
+      }
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--rose);
+        font-weight: 600;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--serif);
+        font-weight: 400;
+        color: var(--brown);
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(42px, 8vw, 68px);
+        line-height: 1.08;
+      }
+      h2 {
+        font-size: clamp(31px, 6vw, 46px);
+        line-height: 1.15;
+      }
+      h3 {
+        font-size: 24px;
+      }
+      .italic {
+        font-style: italic;
+        color: var(--rose-dark);
+      }
+      .lead {
+        max-width: 520px;
+        margin: 18px auto 26px;
+        color: #89766e;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .micro {
+        font-size: 11px;
+        line-height: 1.7;
+        color: #a18e85;
+      }
+      .ornament {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #c9a7a0;
+        margin: 20px 0;
+      }
+      .ornament:before,
+      .ornament:after {
+        content: "";
+        height: 1px;
+        width: 46px;
+        background: #ead9d2;
+      }
+      .primary,
+      .secondary,
+      .text-button {
+        border-radius: 999px;
+        padding: 13px 22px;
+        transition:
+          transform 0.2s,
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+      .primary {
+        border: 1px solid var(--rose);
+        background: var(--rose);
+        color: white;
+        box-shadow: 0 8px 18px #b7838329;
+      }
+      .primary:hover {
+        background: var(--rose-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 11px 22px #b7838335;
+      }
+      .secondary {
+        border: 1px solid #d9bdb9;
+        background: transparent;
+        color: var(--brown);
+      }
+      .secondary:hover {
+        background: #f8eeeb;
+        transform: translateY(-2px);
+      }
+      .text-button {
+        padding: 8px 12px;
+        border: 0;
+        background: transparent;
+        color: var(--rose-dark);
+        font-size: 13px;
+      }
+      .text-button:hover {
+        text-decoration: underline;
+      }
+      .envelope-wrap {
+        width: 126px;
+        height: 100px;
+        margin: 30px auto 26px;
+        position: relative;
+        display: grid;
+        place-items: center;
+      }
+      .envelope {
+        font-size: 76px;
+        filter: drop-shadow(0 9px 8px #9b777326);
+        animation: float 3.5s ease-in-out infinite;
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-8px) rotate(2deg);
+        }
+      }
+      .tiny-heart {
+        position: absolute;
+        right: 5px;
+        top: 0;
+        color: var(--rose);
+        font-size: 22px;
+        animation: heartbeat 1.8s infinite;
+      }
+      @keyframes heartbeat {
+        50% {
+          transform: scale(1.2);
+        }
+      }
+      .code-row {
+        display: flex;
+        justify-content: center;
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+      .field {
+        width: min(350px, 100%);
+        padding: 15px 18px;
+        text-align: center;
+        letter-spacing: 0.08em;
+        color: var(--ink);
+        background: #fff;
+        border: 1px solid #e6d5ce;
+        border-radius: 14px;
+        transition: 0.2s;
+      }
+      .field::placeholder {
+        letter-spacing: 0;
+        color: #b6a59d;
+      }
+      .field:focus,
+      .reply:focus {
+        border-color: var(--rose);
+        box-shadow: 0 0 0 4px #b7838318;
+        outline: none;
+      }
+      .error {
+        min-height: 23px;
+        margin: 10px 0;
+        color: #b66f75;
+        font-size: 12px;
+      }
+      .hint {
+        margin-top: 13px;
+      }
+      .footer {
+        margin-top: 32px;
+        font-size: 9px;
+        letter-spacing: 0.2em;
+        color: #b29e95;
+      }
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 26px;
+      }
+      .step {
+        font-size: 10px;
+        letter-spacing: 0.17em;
+        color: #b49b91;
+      }
+      .music-button {
+        border: 1px solid #ead9d3;
+        border-radius: 999px;
+        background: #fbf1ed;
+        color: var(--brown);
+        padding: 9px 13px;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .music-button[aria-pressed="true"] {
+        background: #f0dfda;
+        color: var(--rose-dark);
+      }
+      .music-dot {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-right: 6px;
+        border-radius: 50%;
+        background: var(--rose);
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        max-width: 570px;
+        margin: 30px auto;
+      }
+      .memory {
+        position: relative;
+        padding: 10px 10px 15px;
+        background: white;
+        border: 1px solid #f0e9e3;
+        box-shadow: 0 9px 24px #79615318;
+        transform: rotate(-2deg);
+        transition: transform 0.25s;
+        cursor: pointer;
+        text-align: left;
+      }
+      .memory:nth-child(even) {
+        transform: rotate(2deg);
+        margin-top: 18px;
+      }
+      .memory:hover {
+        transform: translateY(-7px) scale(1.015) rotate(0);
+        box-shadow: 0 15px 30px #79615325;
+      }
+      .memory:active {
+        transform: translateY(-2px) scale(0.985) rotate(0);
+      }
+      .memory img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4/4.7;
+        object-fit: cover;
+        background: #f0e4dc;
+        transition: transform 0.45s ease, filter 0.45s ease;
+      }
+      .memory:hover img {
+        transform: scale(1.045);
+        filter: saturate(1.08) brightness(1.025);
+      }
+      .memory figcaption {
+        transition: color 0.3s ease, transform 0.3s ease;
+      }
+      .memory:hover figcaption {
+        color: var(--rose-dark);
+        transform: translateY(2px);
+      }
+      .memory .placeholder {
+        aspect-ratio: 4/4.7;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 15px;
+        background: linear-gradient(145deg, #f4e9e2, #ead8d5);
+        color: #a88d84;
+        font-family: var(--serif);
+        font-size: 17px;
+      }
+      .memory figcaption {
+        padding: 12px 4px 0;
+        text-align: center;
+        color: #8d7971;
+        font-family: var(--serif);
+        font-size: 13px;
+      }
+      .memory .pin {
+        position: absolute;
+        top: 5px;
+        left: 50%;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #c99d99;
+        box-shadow: 0 1px 3px #6f4d4d55;
+        transform: translateX(-50%);
+      }
+      .gallery-note {
+        max-width: 430px;
+        margin: 0 auto 22px;
+      }
+      .message-card {
+        min-height: 245px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(25px, 5vw, 42px);
+        margin: 24px 0 18px;
+        border: 1px solid #f0e2dc;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #fffaf6, #fbf0eb);
+      }
+      .message-number {
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        color: #b58c88;
+        margin-bottom: 18px;
+      }
+      .message-text {
+        max-width: 510px;
+        color: #79665f;
+        font-family: var(--serif);
+        font-size: clamp(17px, 3vw, 21px);
+        line-height: 1.95;
+        white-space: pre-line;
+      }
+      .progress {
+        display: flex;
+        justify-content: center;
+        gap: 7px;
+        margin: 18px 0 24px;
+      }
+      .progress span {
+        width: 7px;
+        height: 7px;
+        border-radius: 20px;
+        background: #e8d9d3;
+        transition: width 0.25s;
+      }
+      .progress span.active {
+        width: 25px;
+        background: var(--rose);
+      }
+      .birthday-art {
+        font-size: 54px;
+        margin: 20px 0 8px;
+        filter: drop-shadow(0 8px 10px #b7838325);
+      }
+      .candle {
+        display: inline-block;
+        animation: candleGlow 1.8s ease-in-out infinite alternate;
+      }
+      @keyframes candleGlow {
+        to {
+          filter: drop-shadow(0 0 12px #e6b36d);
+        }
+      }
+      .countdown {
+        margin: 22px auto;
+        padding: 13px 16px;
+        border-radius: 14px;
+        background: #fbf1ec;
+        color: var(--rose-dark);
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        max-width: 430px;
+      }
+      .coupon {
+        position: relative;
+        max-width: 480px;
+        margin: 25px auto;
+        padding: 24px 20px;
+        border: 1px dashed #c99d99;
+        border-radius: 18px;
+        background: #fffaf6;
+      }
+      .coupon:before,
+      .coupon:after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #fffdf9;
+        transform: translateY(-50%);
+      }
+      .coupon:before {
+        left: -10px;
+      }
+      .coupon:after {
+        right: -10px;
+      }
+      .coupon-title {
+        font-family: var(--serif);
+        font-size: 23px;
+        color: var(--rose-dark);
+        margin: 10px 0;
+      }
+      .coupon-text {
+        font-size: 13px;
+        line-height: 1.8;
+        color: #89766e;
+      }
+      .coupon-code {
+        font-size: 9px;
+        letter-spacing: 0.2em;
+        color: #b59d94;
+        margin-top: 15px;
+      }
+      .media-memory,
+      .voice-memory {
+        max-width: 570px;
+        margin: 30px auto 24px;
+        padding: 22px 18px;
+        border: 1px solid #efe1da;
+        border-radius: 19px;
+        background: linear-gradient(145deg, #fffaf6, #fbf1ec);
+      }
+      .media-memory h3,
+      .voice-memory h3 {
+        margin: 10px 0;
+        color: var(--brown);
+      }
+      .media-memory video {
+        display: block;
+        width: 100%;
+        max-height: 380px;
+        margin: 18px auto 0;
+        border-radius: 13px;
+        background: #2d2422;
+        box-shadow: 0 8px 22px #79615318;
+      }
+      .voice-player {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 18px auto 0;
+        padding: 13px 14px;
+        border: 1px solid #eadbd4;
+        border-radius: 14px;
+        background: #fffdf9;
+      }
+      .voice-icon {
+        display: grid;
+        place-items: center;
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #f1dfda;
+        color: var(--rose-dark);
+        font-size: 20px;
+      }
+      .voice-player audio {
+        width: 100%;
+        height: 38px;
+      }
+      .reply {
+        display: block;
+        width: 100%;
+        min-height: 140px;
+        margin: 22px 0;
+        padding: 16px;
+        border: 1px solid #e6d5ce;
+        border-radius: 15px;
+        background: #fff;
+        color: var(--ink);
+        font: 14px/1.8 var(--sans);
+        resize: vertical;
+      }
+      .reply-actions {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: none;
+        place-items: center;
+        padding: 20px;
+        background: #40322fc2;
+        backdrop-filter: blur(5px);
+      }
+      .modal.open {
+        display: grid;
+        animation: fade 0.2s ease;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .modal-card {
+        position: relative;
+        width: min(430px, 100%);
+        padding: 38px 28px;
+        text-align: center;
+        background: #fffaf5;
+        border-radius: 23px;
+        box-shadow: 0 20px 70px #0003;
+      }
+      .modal-card p {
+        font: 17px/1.9 var(--serif);
+        color: #79665f;
+      }
+      .modal-close {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        width: 35px;
+        height: 35px;
+        border: 0;
+        border-radius: 50%;
+        background: #f3e6e1;
+        color: var(--brown);
+      }
+      .confetti {
+        position: fixed;
+        top: -15px;
+        z-index: 20;
+        width: 8px;
+        height: 13px;
+        pointer-events: none;
+        animation: fall linear forwards;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0.2;
+        }
+      }
+      .back-row {
+        margin-top: 20px;
+      }
+      @media (max-width: 540px) {
+        .screen {
+          padding: 15px 11px;
+        }
+        .panel {
+          padding: 28px 19px;
+          border-radius: 23px;
+        }
+        .section-head {
+          margin-bottom: 22px;
+        }
+        .gallery {
+          gap: 13px;
+          margin: 23px auto;
+        }
+        .memory {
+          padding: 7px 7px 12px;
+        }
+        .memory figcaption {
+          font-size: 12px;
+        }
+        .code-row {
+          flex-direction: column;
+          align-items: center;
+        }
+        .code-row .field,
+        .code-row button {
+          width: min(350px, 100%);
+        }
+        .message-card {
+          min-height: 270px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+    PERSONALISASI WEBSITE:
+    - secretCode: kata rahasia yang harus ditebak if.
+    - birthdayDate: tanggal ulang tahun, format YYYY-MM-DD.
+    - whatsappNumber: nomor WhatsApp kamu, format 62xxxxxxxxxx.
+    - photos: ganti src dengan lokasi foto di folder assets/images/.
+    - musicSrc: lokasi lagu latar di folder assets/music/.
+    - videoSrc: lokasi video kenangan di folder assets/video/.
+    - voiceSrc: lokasi rekaman suaramu di folder assets/audio/.
+    - messages, birthdayWish, hiddenMessage: ganti dengan tulisanmu sendiri.
+
+    PENTING: password di website HTML statis dapat dilihat melalui source code.
+    Untuk proteksi sungguhan, validasi kata rahasia perlu dipindahkan ke backend.
+  -->
+
+    <main>
+      <!-- 01: SECRET GATE -->
+      <section class="screen active" id="gate" aria-labelledby="gateTitle">
+        <div class="panel">
+          <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
+          <div class="envelope-wrap" aria-hidden="true">
+            <div class="envelope">✉️</div>
+            <span class="tiny-heart">♡</span>
+          </div>
+          <h1 id="gateTitle">
+            Dear <span class="italic"><br />Rifki Permana</span>,
+          </h1>
+          <p class="lead">
+            Ada sesuatu kecil yang sudah kusiapkan untukmu.<br />Sebelum
+            membukanya, coba tebak satu kata rahasia.
+          </p>
+          <form id="codeForm" class="code-row">
+            <input
+              class="field"
+              id="codeInput"
+              type="password"
+              placeholder="Tulis kata rahasianya..."
+              autocomplete="off"
+              aria-label="Kata rahasia"
+              required
+            />
+            <button class="primary" type="submit">Buka surat ♡</button>
+          </form>
+          <div
+            class="error"
+            id="codeError"
+            role="status"
+            aria-live="polite"
+          ></div>
+          <p class="micro hint">
+            Petunjuk: tempat yang paling aku suka hayooo apaa
+          </p>
+          <div class="footer">MADE WITH A LITTLE LOVE</div>
+        </div>
+      </section>
+
+      <!-- 02: MEMORIES -->
+      <section class="screen" id="memories" aria-labelledby="memoryTitle">
+        <div class="panel">
+          <div class="section-head">
+            <span class="step">02 / MEMORY LANE</span>
+            <button
+              class="music-button"
+              id="musicToggle"
+              type="button"
+              aria-pressed="false"
+            >
+              <span class="music-dot"></span
+              ><span id="musicLabel">Putar musik</span>
+            </button>
+          </div>
+          <h2 id="memoryTitle">
+            Little moments,<br /><span class="italic">lovely memories.</span>
+          </h2>
+          <p class="lead">
+            Beberapa potongan kecil yang ingin kusimpan lebih lama.
+          </p>
+          <div class="ornament">✧</div>
+          <div class="gallery" id="gallery"></div>
+          <p class="micro gallery-note">
+            Coba ketuk foto-fotonya. Siapa tahu ada pesan kecil yang tersembunyi
+            di sana.
+          </p>
+
+          <div class="media-memory">
+            <div class="eyebrow">A MOMENT TO WATCH</div>
+            <h3>One little video</h3>
+            <p class="micro">
+              Ada satu momen lagi moment kalo kita selalu bahagia dan senyum mu
+              yg sangat indah jangan sampai hilang yaa ♡
+            </p>
+            <video id="memoryVideo" controls playsinline preload="metadata">
+              <source src="assets/video/our-memory.mp4" type="video/mp4" />
+              Browser kamu belum mendukung pemutaran video.
+            </video>
+          </div>
+
+          <div class="voice-memory">
+            <div class="eyebrow">A VOICE NOTE FOR YOU</div>
+            <h3>Listen to my voice</h3>
+            <p class="micro">
+              Kali ini, biarkan aku menyampaikan pesanku lewat suara.
+            </p>
+            <div class="voice-player">
+              <span class="voice-icon" aria-hidden="true">♫</span>
+              <audio id="voiceNote" controls preload="metadata">
+                <source
+                  src="assets/audio/voice-message.mpeg"
+                  type="audio/mpeg"
+                />
+                Browser kamu belum mendukung pemutaran audio.
+              </audio>
+            </div>
+          </div>
+
+          <button class="primary" id="toLetters" type="button">
+            Lanjut membaca ♡
+          </button>
+          <div class="footer">SOME MOMENTS STAY WITH US</div>
+        </div>
+      </section>
+
+      <!-- 03: THREE MESSAGES -->
+      <section class="screen" id="letters" aria-labelledby="letterHeading">
+        <div class="panel">
+          <div class="step">03 / THREE LITTLE MESSAGES</div>
+          <div class="ornament">♡</div>
+          <h2 id="letterHeading">
+            A little note<br /><span class="italic">for you.</span>
+          </h2>
+          <div class="progress" id="messageProgress" aria-label="Progres pesan">
+            <span class="active"></span><span></span><span></span>
+          </div>
+          <article class="message-card" aria-live="polite">
+            <div class="message-number" id="messageNumber">LETTER 01 / 03</div>
+            <p class="message-text" id="messageText"></p>
+          </article>
+          <button class="primary" id="nextMessage" type="button">
+            Baca pesan berikutnya →
+          </button>
+          <div class="back-row">
+            <button class="text-button" id="backToMemories" type="button">
+              ← Kembali ke kenangan
+            </button>
+          </div>
+          <div class="footer">TAKE YOUR TIME READING</div>
+        </div>
+      </section>
+
+      <!-- 04: BIRTHDAY -->
+      <section class="screen" id="birthday" aria-labelledby="birthdayTitle">
+        <div class="panel">
+          <div class="step">04 / TODAY IS YOUR DAY</div>
+          <div class="birthday-art" aria-hidden="true">🎂</div>
+          <div class="candle" aria-hidden="true">🕯️</div>
+          <div class="ornament">✧</div>
+          <h1 id="birthdayTitle">
+            Happy Birthday,<br /><span class="italic">Rifki Permana!</span>
+          </h1>
+          <p class="lead" id="birthdayWish"></p>
+          <div class="countdown" id="countdown" aria-live="polite"></div>
+          <div class="coupon">
+            <div class="eyebrow">A LITTLE EXTRA GIFT</div>
+            <div class="coupon-title" id="couponTitle"></div>
+            <p class="coupon-text" id="couponText"></p>
+            <div class="coupon-code">MADE ESPECIALLY FOR YOU · ♡</div>
+          </div>
+          <button class="primary" id="toReply" type="button">
+            Ada satu hal lagi ♡
+          </button>
+          <div class="footer">WISHING YOU ALL THE GOOD THINGS</div>
+        </div>
+      </section>
+
+      <!-- 05: REPLY -->
+      <section class="screen" id="reply" aria-labelledby="replyTitle">
+        <div class="panel">
+          <div class="step">05 / A LETTER BACK</div>
+          <div class="ornament">♡</div>
+          <h2 id="replyTitle">
+            Now, it's<br /><span class="italic">your turn.</span>
+          </h2>
+          <p class="lead">
+            Sebenernya ga perlu di balas juga gapapa, tapi kalau mau, boleh
+            balas ya biar aku tau kamu udah buka hadiah dari aku ini walaupun
+            cuman surat xixixi <br />
+            Happy birthday yaa, semoga panjang umur, sehat selalu, dan bahagia
+            terus. Semoga semua doa dan harapan baikmu terkabul. Aku sayang kamu
+            ♡
+          </p>
+          <textarea
+            class="reply"
+            id="replyText"
+            placeholder="Tulis balasanmu di sini..."
+            aria-label="Tulis balasan"
+          ></textarea>
+          <div class="reply-actions">
+            <button class="primary" id="sendReply" type="button">
+              Kirim lewat WhatsApp ♡
+            </button>
+            <button class="secondary" id="replay" type="button">
+              ↺ Baca lagi
+            </button>
+          </div>
+          <p class="micro" style="margin-top: 15px">
+            Balasan akan dibuka di WhatsApp. Kamu bisa memeriksanya sekali lagi
+            sebelum mengirim.
+          </p>
+          <div class="footer">THE END, BUT NOT THE MEMORIES</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Hidden message modal -->
+    <div
+      class="modal"
+      id="hiddenModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="hiddenTitle"
+    >
+      <div class="modal-card">
+        <button
+          class="modal-close"
+          id="closeModal"
+          type="button"
+          aria-label="Tutup pesan"
+        >
+          ×
+        </button>
+        <div class="eyebrow">A LITTLE SECRET</div>
+        <div style="font-size: 34px; margin: 15px">💌</div>
+        <h3 id="hiddenTitle">A message just for you</h3>
+        <p id="hiddenText"></p>
+        <button class="primary" id="modalOkay" type="button">
+          Simpan pesan ini ♡
+        </button>
+      </div>
+    </div>
+
+    <audio id="backgroundMusic" loop preload="none"></audio>
+
+    <script>
+      /* =========================
+       EDIT BAGIAN INI SAJA
+       ========================= */
+      const CONFIG = {
+        recipient: "if",
+        secretCode: "pantai", // Ganti dengan kata rahasia kalian
+        birthdayDate: "2026-12-03", // Format YYYY-MM-DD
+        whatsappNumber: "6283879755236", // Nomor kamu, tanpa tanda +
+
+        // Letakkan foto di assets/images/ lalu sesuaikan nama filenya.
+        photos: [
+          {
+            src: "assets/images/memory-1.jpeg",
+            caption: "Satu momen kecil yang ingin kusimpan.",
+            hidden:
+              "haiii... ada banyak hal sederhana yang ternyata bisa jadi kenangan paling berarti ya. ♡",
+          },
+          {
+            src: "assets/images/memory-2.jpeg",
+            caption: "Ada cerita di balik foto ini.",
+            hidden:
+              "Kalau suatu hari kita melihat foto ini lagi, semoga kita masih bisa tersenyum mengingat ceritanya.",
+          },
+          {
+            src: "assets/images/memory-3.jpeg",
+            caption: "Terima kasih untuk setiap cerita.",
+            hidden:
+              "Terima kasih sudah menjadi bagian dari setengah hidupku yang ingin kuingat lebih lama.",
+          },
+          {
+            src: "assets/images/memory-4.jpeg",
+            caption: "Semoga ada lebih banyak cerita baik.",
+            hidden:
+              "Semoga setelah ini ada lebih banyak momen baik yang bisa kita simpan.",
+          },
+        ],
+
+        musicSrc: "assets/music/birthday-song.mp3",
+        videoSrc: "assets/video/our-memory.mp4",
+        voiceSrc: "assets/audio/voice-message.mpeg",
+
+        messages: [
+          {
+            title: "A little note for you",
+            text: "Hai, if. Sebelum sampai ke ucapan ulang tahun, aku cuma mau bilang kalau ada hal-hal sederhana dari seseorang yang kadang bisa membuat hari terasa lebih baik. Dan kamu adalah salah satunya.",
+          },
+          {
+            title: "Something I want you to know",
+            text: "Terima kasih untuk waktu, cerita, tawa, dan hal-hal kecil yang mungkin terlihat biasa, tapi punya tempat tersendiri di ingatan aku. Semoga kamu tahu kalau kehadiranmu berarti.",
+          },
+          {
+            title: "A wish from me",
+            text: "Di usia yang baru ini, semoga langkahmu dimudahkan, hatimu lebih tenang, dan hal-hal baik menemukan jalannya kepadamu. Jangan lupa memberi dirimu sendiri waktu untuk istirahat dan bahagia.",
+          },
+        ],
+
+        birthdayWish:
+          "Selamat ulang tahun, if. Semoga tahun ini membawa lebih banyak alasan untuk tersenyum, keberanian untuk mengejar hal yang kamu inginkan, dan orang-orang baik yang selalu membuatmu merasa dihargai. Terima kasih sudah menjadi bagian dari cerita yang indah. ♡",
+
+        couponTitle: "ONE LITTLE BIRTHDAY COUPON",
+        couponText:
+          "minggu kita ngecamp sambil masak masak atau quality time. Berlaku kapan saja, saat kita sama-sama punya waktu. Pilih sendiri mau ke mana, ya. ♡",
+      };
+      /* ===== AKHIR BAGIAN PERSONALISASI ===== */
+
+      const $ = (id) => document.getElementById(id);
+      const screens = [...document.querySelectorAll(".screen")];
+      let messageIndex = 0;
+      let lastFocusedElement = null;
+
+      function showScreen(id) {
+        screens.forEach((screen) => {
+          screen.classList.toggle("active", screen.id === id);
+          screen.setAttribute(
+            "aria-hidden",
+            screen.id === id ? "false" : "true",
+          );
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderGallery() {
+        const gallery = $("gallery");
+        gallery.innerHTML = "";
+        CONFIG.photos.slice(0, 4).forEach((photo, index) => {
+          const figure = document.createElement("figure");
+          figure.className = "memory";
+          figure.tabIndex = 0;
+          figure.setAttribute("role", "button");
+          figure.setAttribute("aria-label", `Buka kenangan ${index + 1}`);
+
+          const pin = document.createElement("span");
+          pin.className = "pin";
+          pin.setAttribute("aria-hidden", "true");
+
+          const img = document.createElement("img");
+          img.src = photo.src;
+          img.alt = `Foto kenangan ${index + 1}`;
+          img.loading = "lazy";
+          img.onerror = () => {
+            const placeholder = document.createElement("div");
+            placeholder.className = "placeholder";
+            placeholder.textContent = `Tambahkan foto ${index + 1}`;
+            img.replaceWith(placeholder);
+          };
+
+          const caption = document.createElement("figcaption");
+          caption.textContent = photo.caption || "A little memory ♡";
+          figure.append(pin, img, caption);
+          const open = () =>
+            openHiddenMessage(
+              photo.hidden || "Satu kenangan kecil yang ingin kusimpan. ♡",
+            );
+          figure.addEventListener("click", open);
+          figure.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              open();
+            }
+          });
+          gallery.appendChild(figure);
+        });
+      }
+
+      function openHiddenMessage(text) {
+        lastFocusedElement = document.activeElement;
+        $("hiddenText").textContent = text;
+        $("hiddenModal").classList.add("open");
+        $("closeModal").focus();
+      }
+      function closeHiddenMessage() {
+        $("hiddenModal").classList.remove("open");
+        if (lastFocusedElement) lastFocusedElement.focus();
+      }
+
+      function renderMessage() {
+        const message = CONFIG.messages[messageIndex];
+        $("letterHeading").innerHTML =
+          `${message.title.split(" ").slice(0, -1).join(" ")}<br><span class="italic">${message.title.split(" ").slice(-1)}</span>`;
+        $("messageNumber").textContent = `LETTER 0${messageIndex + 1} / 03`;
+        $("messageText").textContent = message.text;
+        [...$("messageProgress").children].forEach((dot, index) =>
+          dot.classList.toggle("active", index === messageIndex),
+        );
+        $("nextMessage").textContent =
+          messageIndex === 2
+            ? "Buka kejutan ulang tahun →"
+            : "Baca pesan berikutnya →";
+      }
+
+      function launchConfetti() {
+        const colors = ["#d7aaa5", "#e8cda8", "#c9b5c6", "#ead8d5", "#b78383"];
+        for (let i = 0; i < 42; i++) {
+          const piece = document.createElement("span");
+          piece.className = "confetti";
+          piece.style.left = `${Math.random() * 100}vw`;
+          piece.style.background = colors[i % colors.length];
+          piece.style.animationDuration = `${3 + Math.random() * 3}s`;
+          piece.style.animationDelay = `${Math.random() * 0.8}s`;
+          piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), 7000);
+        }
+      }
+
+      function parseLocalDate(dateString) {
+        const [year, month, day] = dateString.split("-").map(Number);
+        if (!year || !month || !day) return null;
+        return new Date(year, month - 1, day, 0, 0, 0);
+      }
+
+      function updateCountdown() {
+        const target = parseLocalDate(CONFIG.birthdayDate);
+        if (!target || Number.isNaN(target.getTime())) {
+          $("countdown").textContent = "Atur tanggal ulang tahun pada CONFIG.";
+          return;
+        }
+        const now = new Date();
+        let nextBirthday = new Date(
+          now.getFullYear(),
+          target.getMonth(),
+          target.getDate(),
+        );
+        if (
+          nextBirthday <
+          new Date(now.getFullYear(), now.getMonth(), now.getDate())
+        ) {
+          nextBirthday = new Date(
+            now.getFullYear() + 1,
+            target.getMonth(),
+            target.getDate(),
+          );
+        }
+        const diff = nextBirthday - now;
+        if (
+          diff <= 0 ||
+          (now.getMonth() === target.getMonth() &&
+            now.getDate() === target.getDate())
+        ) {
+          $("countdown").textContent =
+            "Hari ini adalah harimu. Happy birthday, if! ♡";
+          return;
+        }
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const minutes = Math.floor((diff % 3600000) / 60000);
+        $("countdown").textContent =
+          `Menuju hari spesialmu · ${days} hari ${hours} jam ${minutes} menit`;
+      }
+
+      $("codeForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const input = $("codeInput").value.trim().toLocaleLowerCase("id-ID");
+        const secret = CONFIG.secretCode.trim().toLocaleLowerCase("id-ID");
+        if (secret === "ganti_kata_rahasia" || !secret) {
+          $("codeError").textContent =
+            "Atur kata rahasia terlebih dahulu di bagian CONFIG.";
+          return;
+        }
+        if (input === secret) {
+          $("codeError").textContent = "";
+          $("codeInput").value = "";
+          showScreen("memories");
+
+          // Putar musik otomatis setelah penerima menekan "Buka surat".
+          // Jika browser mengizinkan pemutaran, tombol berubah menjadi Pause.
+          audio
+            .play()
+            .then(() => {
+              $("musicToggle").setAttribute("aria-pressed", "true");
+              $("musicLabel").textContent = "Jeda musik";
+            })
+            .catch(() => {
+              // Jika autoplay diblokir browser, tombol Play tetap tersedia.
+              $("musicToggle").setAttribute("aria-pressed", "false");
+              $("musicLabel").textContent = "Putar musik";
+            });
+        } else {
+          $("codeError").textContent =
+            "Belum tepat, coba ingat-ingat lagi ya. ♡";
+          $("codeInput").select();
+        }
+      });
+
+      $("toLetters").addEventListener("click", () => {
+        messageIndex = 0;
+        renderMessage();
+        showScreen("letters");
+      });
+
+      $("nextMessage").addEventListener("click", () => {
+        if (messageIndex < CONFIG.messages.length - 1) {
+          messageIndex++;
+          renderMessage();
+        } else {
+          $("birthdayWish").textContent = CONFIG.birthdayWish;
+          $("couponTitle").textContent = CONFIG.couponTitle;
+          $("couponText").textContent = CONFIG.couponText;
+          updateCountdown();
+          showScreen("birthday");
+          launchConfetti();
+        }
+      });
+
+      $("backToMemories").addEventListener("click", () =>
+        showScreen("memories"),
+      );
+      $("toReply").addEventListener("click", () => showScreen("reply"));
+      $("replay").addEventListener("click", () => {
+        messageIndex = 0;
+        renderMessage();
+        showScreen("gate");
+      });
+
+      $("closeModal").addEventListener("click", closeHiddenMessage);
+      $("modalOkay").addEventListener("click", closeHiddenMessage);
+      $("hiddenModal").addEventListener("click", (event) => {
+        if (event.target === $("hiddenModal")) closeHiddenMessage();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (
+          event.key === "Escape" &&
+          $("hiddenModal").classList.contains("open")
+        )
+          closeHiddenMessage();
+      });
+
+      const audio = $("backgroundMusic");
+      const voiceNote = $("voiceNote");
+      let resumeMusicAfterVoice = false;
+
+      audio.src = CONFIG.musicSrc;
+
+      function updateMusicButton() {
+        const isPlaying = !audio.paused;
+        $("musicToggle").setAttribute("aria-pressed", String(isPlaying));
+        $("musicLabel").textContent = isPlaying ? "Jeda musik" : "Putar musik";
+      }
+
+      // Hentikan backsong ketika rekaman suara mulai diputar.
+      voiceNote.addEventListener("play", () => {
+        resumeMusicAfterVoice = !audio.paused;
+        if (resumeMusicAfterVoice) {
+          audio.pause();
+          updateMusicButton();
+        }
+      });
+
+      // Nyalakan backsong kembali setelah rekaman selesai,
+      // hanya jika backsong aktif sebelum rekaman dimulai.
+      voiceNote.addEventListener("ended", async () => {
+        if (resumeMusicAfterVoice) {
+          try { await audio.play(); } catch (error) {}
+          updateMusicButton();
+        }
+        resumeMusicAfterVoice = false;
+      });
+
+      // Pulihkan backsong jika file rekaman mengalami error.
+      voiceNote.addEventListener("error", async () => {
+        if (resumeMusicAfterVoice) {
+          try { await audio.play(); } catch (error) {}
+          updateMusicButton();
+        }
+        resumeMusicAfterVoice = false;
+      });
+
+      $("memoryVideo").querySelector("source").src = CONFIG.videoSrc;
+      $("memoryVideo").load();
+      $("voiceNote").querySelector("source").src = CONFIG.voiceSrc;
+      $("voiceNote").load();
+      $("musicToggle").addEventListener("click", async () => {
+        // Backsong tidak bisa dinyalakan saat rekaman suara masih berjalan.
+        if (!voiceNote.paused) {
+          $("musicLabel").textContent = "Suara sedang diputar";
+          return;
+        }
+        try {
+          if (audio.paused) {
+            await audio.play();
+          } else {
+            audio.pause();
+          }
+          updateMusicButton();
+        } catch {
+          $("musicLabel").textContent = "Periksa file musik";
+          alert(
+            "Musik belum ditemukan. Pastikan file ada di assets/music/birthday-song.mp3.",
+          );
+        }
+      });
+
+      $("sendReply").addEventListener("click", () => {
+        const phone = CONFIG.whatsappNumber.replace(/\D/g, "");
+        if (!phone || phone.includes("xxxxxxxx") || phone.length < 9) {
+          alert("Isi nomor WhatsApp tujuan pada CONFIG terlebih dahulu.");
+          return;
+        }
+        const reply = $("replyText").value.trim();
+        if (!reply) {
+          $("replyText").focus();
+          alert("Tulis sedikit pesan sebelum membuka WhatsApp, ya. ♡");
+          return;
+        }
+        const message = `Hai! Aku sudah membaca hadiah ulang tahunmu. ♡\n\nBalasanku:\n${reply}`;
+        const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      renderGallery();
+      renderMessage();
+      updateCountdown();
+      setInterval(updateCountdown, 60000);
+    </script>
+  </body>
+</html>
